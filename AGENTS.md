@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Supabase Database & RLS Rules
+
+테이블을 생성하거나 액세스할 때는 아래 사항을 항상 적용한다:
+
+- `anon`과 `authenticated` 역할(Role)이 PostgREST API를 통해 테이블에 접근할 수 있도록 명시적인 `GRANT` SQL 문(`SELECT`, `INSERT`, `UPDATE`, `DELETE` 등)을 반드시 포함한다.
+- RLS(Row Level Security)를 활성화(`ENABLE ROW LEVEL SECURITY`)하고, 인증된 유저(`authenticated`)만 읽고 쓸 수 있도록 Policy를 함께 작성한다.

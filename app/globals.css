@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #1A1B23;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E3E1EC;
+  --color-on-primary-container: #1A1B23;
+  --color-secondary: #5F5E62;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #E4E1E6;
+  --color-on-secondary-container: #1B1B1F;
+  --color-tertiary: #535F78;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #D1DDFA;
+  --color-on-tertiary-container: #0F1C31;
+  --color-background: #FFFFFF;
+  --color-on-background: #1C1B1C;
+  --color-surface: #FFFFFF;
+  --color-surface-dim: #DCD9DD;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F6F3F4;
+  --color-surface-container: #F0EDEF;
+  --color-surface-container-high: #EAE7EA;
+  --color-surface-container-highest: #E5E1E5;
+  --color-on-surface: #1C1B1C;
+  --color-surface-variant: #E5E1E5;
+  --color-on-surface-variant: #605E61;
+  --color-outline: #7C7A7D;
+  --color-outline-variant: #E5E1E5;
+  --color-success: #006E2D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E8F5E9;
+  --color-on-success-container: #002109;
+  --color-danger: #BF0715;
+  --color-on-danger: #FFFFFF;
+  --color-danger-container: #FFDAD6;
+  --color-on-danger-container: #410002;
+  --color-error: #9E3F4E;
+  --color-on-error: #FFFFFF;
+
+  --font-display: var(--font-geist), sans-serif;
+  --font-headline: var(--font-noto-sans-kr), sans-serif;
+  --font-title: var(--font-noto-sans-kr), sans-serif;
+  --font-body: var(--font-noto-sans-kr), sans-serif;
+  --font-label: var(--font-noto-sans-kr), sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
 }
