@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import DashboardClient from "@/components/DashboardClient";
 import { createClient } from "@/lib/supabase/server";
 import type { CourseRow } from "@/types/course";
@@ -24,7 +25,7 @@ async function fetchAllCourses(): Promise<CourseRow[]> {
       break;
     }
 
-    allRows.push(...(data as CourseRow[]));
+    allRows.push(...(data as unknown as CourseRow[]));
     if (data.length < pageSize) {
       break;
     }
@@ -34,7 +35,21 @@ async function fetchAllCourses(): Promise<CourseRow[]> {
   return allRows;
 }
 
-export default async function HomePage() {
+async function CoursesDashboardLoader() {
   const courses = await fetchAllCourses();
   return <DashboardClient courses={courses} />;
+}
+
+export default function HomePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-surface text-on-surface-variant text-[14px]">
+          인천대학교 2026-2학기 교과목 데이터를 불러오는 중입니다...
+        </div>
+      }
+    >
+      <CoursesDashboardLoader />
+    </Suspense>
+  );
 }
